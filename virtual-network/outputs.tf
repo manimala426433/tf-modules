@@ -11,6 +11,11 @@ output "name" {
 output "subnet_ids" {
   description = "Subnet resource IDs keyed by subnet name."
   value       = { for key, subnet in module.subnets : key => subnet.id }
+  depends_on = [
+    module.subnet_network_security_group_associations,
+    module.subnet_route_table_associations,
+    module.subnet_nat_gateway_associations,
+  ]
 }
 
 output "network_security_group_ids" {
