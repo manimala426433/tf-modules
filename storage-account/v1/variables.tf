@@ -59,12 +59,6 @@ variable "allow_nested_items_to_be_public" {
   default     = false
 }
 
-variable "public_network_access_enabled" {
-  description = "Whether public network access is enabled for the storage account."
-  type        = bool
-  default     = true
-}
-
 variable "private_endpoints" {
   description = "Optional Private Endpoints keyed by endpoint name. Storage subresources include blob, file, queue, table, web, and dfs."
   type = map(object({
