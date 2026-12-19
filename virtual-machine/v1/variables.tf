@@ -25,6 +25,17 @@ variable "subnet_id" {
   type        = string
 }
 
+variable "admin_source_address_prefixes" {
+  description = "Source CIDRs or service tags allowed to reach the VM administration port. Defaults to the virtual network only."
+  type        = list(string)
+  default     = ["VirtualNetwork"]
+
+  validation {
+    condition     = length(var.admin_source_address_prefixes) > 0 && alltrue([for prefix in var.admin_source_address_prefixes : trimspace(prefix) != ""])
+    error_message = "admin_source_address_prefixes must contain at least one non-empty CIDR or service tag."
+  }
+}
+
 variable "os_type" {
   description = "Operating system type. Defaults to Linux."
   type        = string
@@ -49,10 +60,23 @@ variable "admin_username" {
 }
 
 variable "admin_ssh_public_key" {
-  description = "SSH public key for Linux VMs. Required when os_type is Linux."
+  description = "Optional SSH public key for Linux VMs. Set this, linux_admin_password, or both."
   type        = string
   default     = null
   nullable    = true
+}
+
+variable "linux_admin_password" {
+  description = "Optional administrator password for Linux VMs. Supply through a secure input such as a secret variable."
+  type        = string
+  default     = null
+  nullable    = true
+  sensitive   = true
+
+  validation {
+    condition     = var.linux_admin_password == null || trimspace(var.linux_admin_password) != ""
+    error_message = "linux_admin_password must not be empty when provided."
+  }
 }
 
 variable "windows_admin_password" {

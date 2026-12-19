@@ -35,6 +35,18 @@ module "public_ip" {
   tags                = var.tags
 }
 
+module "network_security_group" {
+  source = "../../virtual-machine-network-security-group/v1"
+
+  name                          = "${var.name}-nsg"
+  resource_group_name           = var.resource_group_name
+  location                      = var.location
+  network_interface_id          = azurerm_network_interface.this.id
+  os_type                       = var.os_type
+  admin_source_address_prefixes = var.admin_source_address_prefixes
+  tags                          = var.tags
+}
+
 resource "azurerm_network_interface" "this" {
   name                           = coalesce(var.network_interface_name, "${var.name}-nic")
   location                       = var.location
@@ -69,7 +81,8 @@ resource "azurerm_linux_virtual_machine" "this" {
   size                            = var.size
   zone                            = var.availability_zone
   admin_username                  = var.admin_username
-  disable_password_authentication = true
+  admin_password                  = var.linux_admin_password
+  disable_password_authentication = var.linux_admin_password == null
   network_interface_ids           = [azurerm_network_interface.this.id]
   tags                            = var.tags
 
@@ -86,9 +99,13 @@ resource "azurerm_linux_virtual_machine" "this" {
     disk_size_gb         = var.os_disk_size_gb
   }
 
-  admin_ssh_key {
-    username   = var.admin_username
-    public_key = var.admin_ssh_public_key
+  dynamic "admin_ssh_key" {
+    for_each = var.admin_ssh_public_key == null || trimspace(var.admin_ssh_public_key) == "" ? [] : [var.admin_ssh_public_key]
+
+    content {
+      username   = var.admin_username
+      public_key = admin_ssh_key.value
+    }
   }
 
   dynamic "identity" {
@@ -110,8 +127,10 @@ resource "azurerm_linux_virtual_machine" "this" {
 
   lifecycle {
     precondition {
-      condition     = var.admin_ssh_public_key != null && trimspace(var.admin_ssh_public_key) != ""
-      error_message = "admin_ssh_public_key is required for Linux virtual machines."
+      condition = (var.admin_ssh_public_key != null && trimspace(var.admin_ssh_public_key) != "") || (
+        var.linux_admin_password != null && trimspace(var.linux_admin_password) != ""
+      )
+      error_message = "Set admin_ssh_public_key or linux_admin_password for Linux virtual machines."
     }
   }
 }
