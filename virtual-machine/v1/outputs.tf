@@ -13,6 +13,11 @@ output "network_interface_id" {
   value       = azurerm_network_interface.this.id
 }
 
+output "network_security_group_id" {
+  description = "Resource ID of the Network Security Group attached to the VM's network interface."
+  value       = module.network_security_group.id
+}
+
 output "private_ip_address" {
   description = "Private IPv4 address assigned to the VM network interface."
   value       = azurerm_network_interface.this.private_ip_address
