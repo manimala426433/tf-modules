@@ -1,6 +1,6 @@
 # Virtual Machine
 
-Creates one Azure Linux or Windows virtual machine, its network interface, and an optional Standard static public IP. Pass a subnet ID from the [`virtual-network` module](../virtual-network) to attach the VM to a subnet. The VNet module configures its subnet, NSG, route table, NAT Gateway, and associations as requested.
+Creates one Azure Linux or Windows virtual machine, its network interface, and an optional Standard static public IP. Pass a subnet ID from the [`virtual-network/v1` module](../../virtual-network/v1) to attach the VM to a subnet. The VNet module configures its subnet, NSG, route table, NAT Gateway, and associations as requested.
 
 Defaults are Linux, `Standard_B2s`, the `azureuser` administrator, and an OS image selected for the chosen OS (Ubuntu 24.04 LTS for Linux or Windows Server 2022 for Windows). The VM name, resource group, location, subnet ID, and an authentication credential remain required because they depend on your environment or access requirements.
 
@@ -8,7 +8,7 @@ Use Terraform `for_each` over a map to create multiple VMs with different operat
 
 ```hcl
 module "network" {
-  source              = "./virtual-network"
+  source              = "./virtual-network/v1"
   name                = "vnet-workload-dev"
   resource_group_name = "rg-workload-dev"
   location            = "eastus"
@@ -67,7 +67,7 @@ locals {
 }
 
 module "virtual_machines" {
-  source   = "./virtual-machine"
+  source   = "./virtual-machine/v1"
   for_each = local.virtual_machines
 
   name                = each.value.name
@@ -90,7 +90,7 @@ module "virtual_machines" {
 }
 ```
 
-Keep the sensitive password map in a secure Terraform input source rather than committing values in `.tf` or `.tfvars` files, and protect the Terraform state that stores the password. Linux VMs use SSH-key authentication only. Public IPs are disabled unless a `public_ip` object is supplied. Configure NSGs, routes, and NAT as needed through the VNet module; see its [`usage guide`](../virtual-network/README.md) for all dependency options.
+Keep the sensitive password map in a secure Terraform input source rather than committing values in `.tf` or `.tfvars` files, and protect the Terraform state that stores the password. Linux VMs use SSH-key authentication only. Public IPs are disabled unless a `public_ip` object is supplied. Configure NSGs, routes, and NAT as needed through the VNet module; see its [`usage guide`](../../virtual-network/v1/README.md) for all dependency options.
 
 ## Inputs
 

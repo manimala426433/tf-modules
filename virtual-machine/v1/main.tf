@@ -23,7 +23,7 @@ locals {
 }
 
 module "public_ip" {
-  source = "../public-ip"
+  source = "../../public-ip/v1"
   count  = var.public_ip == null ? 0 : 1
 
   name                = var.public_ip.name

@@ -47,7 +47,7 @@ locals {
 }
 
 module "virtual_network" {
-  source = "../virtual-network-resource"
+  source = "../../virtual-network-resource/v1"
 
   name                = var.name
   resource_group_name = var.resource_group_name
@@ -58,7 +58,7 @@ module "virtual_network" {
 }
 
 module "subnets" {
-  source   = "../subnet"
+  source   = "../../subnet/v1"
   for_each = var.subnets
 
   name                 = each.key
@@ -69,7 +69,7 @@ module "subnets" {
 }
 
 module "network_security_groups" {
-  source   = "../network-security-group"
+  source   = "../../network-security-group/v1"
   for_each = var.network_security_groups
 
   name                = each.value.name
@@ -79,7 +79,7 @@ module "network_security_groups" {
 }
 
 module "network_security_rules" {
-  source   = "../network-security-rule"
+  source   = "../../network-security-rule/v1"
   for_each = local.security_rules
 
   name                         = each.value.rule.name
@@ -96,7 +96,7 @@ module "network_security_rules" {
 }
 
 module "subnet_network_security_group_associations" {
-  source   = "../subnet-network-security-group-association"
+  source   = "../../subnet-network-security-group-association/v1"
   for_each = local.subnets_with_nsg
 
   subnet_id                 = module.subnets[each.key].id
@@ -106,7 +106,7 @@ module "subnet_network_security_group_associations" {
 }
 
 module "route_tables" {
-  source   = "../route-table"
+  source   = "../../route-table/v1"
   for_each = var.route_tables
 
   name                          = each.value.name
@@ -117,7 +117,7 @@ module "route_tables" {
 }
 
 module "routes" {
-  source   = "../route"
+  source   = "../../route/v1"
   for_each = local.routes
 
   name                   = each.value.route.name
@@ -129,7 +129,7 @@ module "routes" {
 }
 
 module "subnet_route_table_associations" {
-  source   = "../subnet-route-table-association"
+  source   = "../../subnet-route-table-association/v1"
   for_each = local.subnets_with_route_table
 
   subnet_id      = module.subnets[each.key].id
@@ -139,7 +139,7 @@ module "subnet_route_table_associations" {
 }
 
 module "nat_gateway" {
-  source = "../nat-gateway"
+  source = "../../nat-gateway/v1"
   count  = var.nat_gateway == null ? 0 : 1
 
   name                    = var.nat_gateway.name
@@ -151,7 +151,7 @@ module "nat_gateway" {
 }
 
 module "nat_public_ip" {
-  source = "../public-ip"
+  source = "../../public-ip/v1"
   count  = var.nat_gateway == null ? 0 : 1
 
   name                = var.nat_gateway.public_ip_name
@@ -164,7 +164,7 @@ module "nat_public_ip" {
 }
 
 module "nat_gateway_public_ip_association" {
-  source = "../nat-gateway-public-ip-association"
+  source = "../../nat-gateway-public-ip-association/v1"
   count  = var.nat_gateway == null ? 0 : 1
 
   nat_gateway_id       = module.nat_gateway[0].id
@@ -172,7 +172,7 @@ module "nat_gateway_public_ip_association" {
 }
 
 module "subnet_nat_gateway_associations" {
-  source   = "../subnet-nat-gateway-association"
+  source   = "../../subnet-nat-gateway-association/v1"
   for_each = local.nat_gateway_subnets
 
   subnet_id      = module.subnets[each.key].id
