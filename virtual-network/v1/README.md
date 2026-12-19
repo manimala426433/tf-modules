@@ -92,3 +92,4 @@ The `network_security_group_key` and `route_table_key` values link each subnet t
 | `nat-gateway/v1` | NAT Gateway |
 | `nat-gateway-public-ip-association/v1` | NAT Gateway / public IP association |
 | `subnet-nat-gateway-association/v1` | Subnet / NAT Gateway association |
+| `private-endpoint/v1` | Private Endpoint for eligible Azure services |

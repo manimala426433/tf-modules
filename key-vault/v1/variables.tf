@@ -57,6 +57,15 @@ variable "public_network_access_enabled" {
   default     = true
 }
 
+variable "private_endpoints" {
+  description = "Optional Private Endpoints keyed by endpoint name, using the Key Vault vault subresource."
+  type = map(object({
+    subnet_id            = string
+    private_dns_zone_ids = optional(list(string), [])
+  }))
+  default = {}
+}
+
 variable "tags" {
   description = "Tags to apply to the Key Vault."
   type        = map(string)

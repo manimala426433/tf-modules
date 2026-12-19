@@ -12,3 +12,8 @@ output "primary_blob_endpoint" {
   description = "Primary blob service endpoint."
   value       = azurerm_storage_account.this.primary_blob_endpoint
 }
+
+output "private_endpoint_ids" {
+  description = "Private Endpoint IDs keyed by endpoint name."
+  value       = { for name, endpoint in module.private_endpoints : name => endpoint.id }
+}
