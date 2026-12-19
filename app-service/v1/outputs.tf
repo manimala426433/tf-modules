@@ -13,3 +13,8 @@ output "default_hostname" {
   value       = azurerm_windows_web_app.this.default_hostname
 }
 
+output "private_endpoint_ids" {
+  description = "Private Endpoint IDs keyed by endpoint name."
+  value       = { for name, endpoint in module.private_endpoints : name => endpoint.id }
+}
+

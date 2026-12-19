@@ -24,6 +24,21 @@ variable "https_only" {
   default     = true
 }
 
+variable "public_network_access_enabled" {
+  description = "Whether public network access is enabled for the web app."
+  type        = bool
+  default     = true
+}
+
+variable "private_endpoints" {
+  description = "Optional Private Endpoints keyed by endpoint name, using the App Service sites subresource."
+  type = map(object({
+    subnet_id            = string
+    private_dns_zone_ids = optional(list(string), [])
+  }))
+  default = {}
+}
+
 variable "minimum_tls_version" {
   description = "Minimum TLS version for the web app."
   type        = string
