@@ -4,7 +4,7 @@ Use this module to create a VNet and its configured dependencies together. It co
 
 ```hcl
 module "network" {
-  source              = "./virtual-network"
+  source              = "./virtual-network/v1"
   name                = "vnet-workload-dev"
   resource_group_name = "rg-workload-dev"
   location            = "eastus"
@@ -79,16 +79,16 @@ The `network_security_group_key` and `route_table_key` values link each subnet t
 
 | Module folder | Azure resource |
 | --- | --- |
-| `virtual-network` | Orchestrates the VNet and configured dependencies |
-| `virtual-network-resource` | Virtual Network resource |
-| `subnet` | Subnet, with optional service delegation |
-| `network-security-group` | Network Security Group |
-| `network-security-rule` | Network Security Rule |
-| `subnet-network-security-group-association` | Subnet / NSG association |
-| `route-table` | Route Table |
-| `route` | Route |
-| `subnet-route-table-association` | Subnet / route table association |
-| `public-ip` | Public IP |
-| `nat-gateway` | NAT Gateway |
-| `nat-gateway-public-ip-association` | NAT Gateway / public IP association |
-| `subnet-nat-gateway-association` | Subnet / NAT Gateway association |
+| `virtual-network/v1` | Orchestrates the VNet and configured dependencies |
+| `virtual-network-resource/v1` | Virtual Network resource |
+| `subnet/v1` | Subnet, with optional service delegation |
+| `network-security-group/v1` | Network Security Group |
+| `network-security-rule/v1` | Network Security Rule |
+| `subnet-network-security-group-association/v1` | Subnet / NSG association |
+| `route-table/v1` | Route Table |
+| `route/v1` | Route |
+| `subnet-route-table-association/v1` | Subnet / route table association |
+| `public-ip/v1` | Public IP |
+| `nat-gateway/v1` | NAT Gateway |
+| `nat-gateway-public-ip-association/v1` | NAT Gateway / public IP association |
+| `subnet-nat-gateway-association/v1` | Subnet / NAT Gateway association |
